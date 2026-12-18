@@ -1,0 +1,10 @@
+{
+  "name": "Hordefall",
+  "short_name": "Hordefall",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#14170f",
+  "theme_color": "#14170f",
+  "start_url": "./",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

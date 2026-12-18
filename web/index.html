@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#11150e" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="icon" href="./icon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" crossorigin="use-credentials" />
+    <title>Hordefall</title>
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="hud">
+      <div class="row res">
+        <span class="chip" title="Wood"><i class="dot wood"></i><b id="r-wood">0</b><small id="r-rate"></small></span>
+        <span class="chip" title="Stone &amp; Iron (mined by Quarries &amp; looted from caches)"><i class="dot stone"></i><b id="r-stone">0</b><small id="r-srate"></small></span>
+        <span class="chip" title="Colony Population (Workers used / Housing cap)"><i class="dot workers"></i><small>Pop</small><b id="r-workers">0/0</b></span>
+        <span class="chip" title="Food (used / cap)"><i class="dot food"></i><small>Food</small><b id="r-food">0/0</b></span>
+        <span class="chip" title="Power (used / cap)"><i class="dot power"></i><small>Pwr</small><b id="r-power">0/0</b></span>
+      </div>
+      <div class="row info">
+        <span class="day"><b id="r-day">Day 1</b><span class="bar"><span id="r-dayfill"></span></span></span>
+        <span id="r-wave" class="wave"></span>
+        <button id="btn-wave" class="icon-btn wave-btn hide" title="Call next wave early for bonus wood">Call</button>
+        <span class="chip z"><i class="dot zed"></i><b id="r-zeds">0</b></span>
+        <button id="btn-repair" class="icon-btn hide" title="Repair all damaged buildings">Fix</button>
+        <button id="btn-tech" class="icon-btn tech-btn" title="Colony Armory & Tech Upgrades">Tech</button>
+        <button id="btn-mute" class="icon-btn" aria-label="Toggle sound">SFX</button>
+        <button id="btn-bgm" class="icon-btn" aria-label="Toggle music">BGM</button>
+        <button id="btn-speed" class="speed" aria-label="Game speed">1x</button>
+        <button id="btn-menu" class="icon-btn" title="Campaign menu (auto-saves)">&#8801;</button>
+      </div>
+      <div id="perf"></div>
+    </div>
+    <div id="edge-flash"></div>
+    <div id="wave-arrows">
+      <span id="wa-n" class="wa wa-n">&#9650; WAVE NORTH</span>
+      <span id="wa-e" class="wa wa-e">WAVE E &#9654;</span>
+      <span id="wa-s" class="wa wa-s">&#9660; WAVE SOUTH</span>
+      <span id="wa-w" class="wa wa-w">&#9664; WAVE W</span>
+    </div>
+    <div id="ghost-tip" class="ghost-tip hide"></div>
+    <div id="sel-box" class="sel-box hide"></div>
+    <div id="toast"></div>
+    <canvas id="minimap" width="96" height="144"></canvas>
+    <div id="bottom">
+      <div id="inspect"></div>
+      <div id="hint"></div>
+      <div id="hero-bar" class="hide">
+        <button id="btn-shock" class="hero-btn" title="Hero Shockwave: blast &amp; knockback nearby zombies">Blast</button>
+        <button id="btn-cry" class="hero-btn" title="Hero Rally Cry: +60% fire rate &amp; heal squad">Cry</button>
+        <button id="btn-stance" class="hero-btn stance-btn" title="Squad Stance: Chase / Hold / Patrol">Chase</button>
+        <button id="btn-autopause" class="hero-btn" title="Auto-pause when a breach occurs">Auto-&#10074;&#10074;</button>
+        <button id="btn-box" class="hero-btn" title="Drag to box-select units (or Shift+drag)">Box</button>
+        <span id="train-pill" class="train-pill hide"></span>
+      </div>
+      <div id="cat-tabs">
+        <button class="cat-tab on" data-cat="colony">Colony</button>
+        <button class="cat-tab" data-cat="defense">Defense</button>
+        <button class="cat-tab" data-cat="military">Military</button>
+        <button class="cat-tab" data-cat="tools">Tools</button>
+      </div>
+      <div id="toolbar"></div>
+    </div>
+    <div id="overlay"></div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
